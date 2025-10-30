@@ -1,4 +1,4 @@
-import { MongoClient, Db, Collection } from "mongodb";
+import { MongoClient, Db, Collection, Document } from "mongodb";
 
 const MONGODB_URI = process.env.MONGODB_URI as string;
 const DBNAME = process.env.DBNAME as string;
@@ -32,7 +32,7 @@ export async function connectDB(): Promise<{ client: MongoClient; db: Db }> {
   return { client, db };
 }
 
-export async function getCollection<T = any>(name: string): Promise<Collection<T>> {
+export async function getCollection<T extends Document = Document>(name: string): Promise<Collection<T>> {
   const { db } = await connectDB();
   return db.collection<T>(name);
 }
